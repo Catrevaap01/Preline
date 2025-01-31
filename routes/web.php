@@ -10,13 +10,48 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\ResetPassword;
 use App\Http\Controllers\ChangePassword;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\SobreController;
+use App\Http\Controllers\ContactoController;
 
+// Rota inicial
 Route::get('/', function () {
-    return view('welcome');
+    // Exibe a página inicial para todos, não importa se o usuário está logado ou não
+    return view('home.index');
+});
+
+// Rota Home - para usuários autenticados
+Route::get('/home', [HomeController::class, 'index'])->name('home')->middleware('auth');
+
+// Rota Dashboard - para usuários autenticados
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+// Rota de login - acessível diretamente
+Route::get('/login', [LoginController::class, 'show'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class, 'login'])->name('login.perform')->middleware('guest');
+
+// Rotas de autenticação e outras
+Route::get('/register', [RegisterController::class, 'create'])->name('register')->middleware('guest');
+Route::post('/register', [RegisterController::class, 'store'])->name('register.perform')->middleware('guest');
+Route::get('/reset-password', [ResetPassword::class, 'show'])->name('reset-password')->middleware('guest');
+
+Route::prefix('produto/')->group(function () {
+    Route::get('/', [ProdutoController::class, 'index'])->name('produto.index');
+    Route::get('info', [ProdutoController::class, 'info'])->name('produto.info');
+});
+
+Route::resource('sobre',SobreController::class);
+
+
+/*Route::get('/', function () {
+    return view('home.index');
 });
 
 
-/*Route::get('/dashboard', function () {
+Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
