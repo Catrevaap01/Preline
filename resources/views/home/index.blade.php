@@ -55,7 +55,7 @@
                                 <h1 class="h1">O Poder de Comparar, A Liberdade de Economizar</h1>
                                 <h3 class="h2">Transforme Suas Compras com Preços Imbatíveis</h3>
                                 <p>
-                                Pesquise e compare os preços das principais l<strong><a href="#">lojas</a></strong>, encontre a oferta que se encaixa no seu orçamento e aproveite descontos incríveis.
+                                Pesquise e compare os preços das principais <strong><a href="#">lojas</a></strong>, encontre a oferta que se encaixa no seu orçamento e aproveite descontos incríveis.
                                 </p>
                             </div>
                         </div>

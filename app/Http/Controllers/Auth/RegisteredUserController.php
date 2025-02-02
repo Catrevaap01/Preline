@@ -33,7 +33,15 @@ class RegisteredUserController extends Controller
             'nome' => ['required', 'string', 'max:255'],
             'n_bi' => ['required', 'string', 'max:20'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:conta_usuario,email'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()]
+            'password' => ['required', 'confirmed',
+            Rules\Password::defaults()
+            ->min(8)
+            ->letters()
+            ->numbers()
+            ->mixedCase()
+            ->symbols()
+            ->uncompromised()
+            ]
         ]);
 
         $user = User::create([
@@ -49,6 +57,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('profile', absolute: false));
     }
 }

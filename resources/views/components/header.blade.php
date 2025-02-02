@@ -17,13 +17,13 @@
             <div class="flex-fill">
                 <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Início</a>
+                        <a class="nav-link" href="/"><i class="fas fa-home"></i> Início</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('produto.index')}}">Produtos</a>
+                        <a class="nav-link" href="{{route('produto.index')}}"><i class="fas fa-box"></i> Produtos</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('sobre.index')}}">Sobre</a>
+                        <a class="nav-link" href="{{route('sobre.index')}}"><i class="fas fa-info-circle"></i> Sobre</a>
                     </li>
 
                     @guest
@@ -50,12 +50,12 @@
                     <i class="fa fa-fw fa-search text-dark mr-2"></i>
                 </a>
                 @auth
-                            <a class="nav-icon position-relative text-decoration-none" href="#">
+                            <!--<a class="nav-icon position-relative text-decoration-none" href="#">
                                 <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
                                 <span
                                     class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">7</span>
-                            </a>
-                            <a class="nav-icon position-relative text-decoration-none" href="#">
+                            </a>-->
+                            <a class="nav-icon position-relative text-decoration-none" href="{{ route('profile') }}">
                                 <i class="fa fa-fw fa-user text-dark mr-3"></i>
                                 <span
                                     class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+99</span>

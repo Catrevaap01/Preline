@@ -1,3 +1,4 @@
+/*
 "use strict";
 (function() {
   var isWindows = navigator.platform.indexOf('Win') > -1 ? true : false;
@@ -756,4 +757,4 @@ window.darkMode = function(el) {
     }
     el.removeAttribute("checked");
   }
-};
+};*/

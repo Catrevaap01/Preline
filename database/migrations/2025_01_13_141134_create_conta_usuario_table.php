@@ -15,15 +15,17 @@ return new class extends Migration
             $table->id('id_usuario');
             $table->string('codigo_usuario')->unique();
             $table->string('nome');
-            $table->string('n_bi')->nullable();
+            $table->string('n_bi')->nullable()->unique();
             $table->string('email')->unique();
             $table->boolean('status')->default(false);
             $table->string('password');
             $table->string('imagem_perfil')->nullable();
-            $table->integer("tipo_usuario")->default(2);
+            $table->enum('tipo_usuario', ['admin', 'user', 'gestor'])->default('user');
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
+
+            $table->index(['id_usuario', 'codigo_usuario', 'email', 'tipo_usuario']);
         });
 
 
