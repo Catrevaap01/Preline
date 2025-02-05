@@ -20,6 +20,7 @@
                 <ul class="list-unstyled text-light footer-link-list">
                     <li><a class="text-decoration-none" href="{{ route('sobre.index') }}">Sobre nós</a></li>
                     <li><a class="text-decoration-none" href="#">Perguntas frequentes</a></li>
+                    <li><a class="text-decoration-none" href="#">Cadastro para Lojas</a></li>
                 </ul>
             </div>
 

@@ -16,6 +16,7 @@ use App\Http\Controllers\SobreController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Loja\LojaController;
+use App\Http\Controllers\Loja\RegisterLojaController;
 
 // Rota inicial
 Route::get('/', function () {
@@ -28,13 +29,17 @@ Route::get('/adm/usuario', [AdminController::class, 'user'] )->name('adm.user');
 Route::get('/adm/loja', [AdminController::class, 'loja'] )->name('adm.loja');
 
 Route::prefix('loja/')->group(function () {
-    Route::get('/painel', [LojaController::class, 'index'])->name('painel');
-    Route::get('loja/produto', [LojaController::class, 'produto'])->name('loja.produto');
+    Route::get('/painel', [LojaController::class, 'index'])->name('loja.painel');
+    Route::get('/produto', [LojaController::class, 'produto'])->name('loja.produto');
+    /*Route::get('/loja/register', [RegisterLojaController::class, 'create'])->name('loja.register');
+    Route::get('/loja/register', [RegisterLojaController::class, 'store'])->name('loja.perform');*/
 });
 
 Route::get('/loja', [LojaController::class, 'index'])->name('index');
     Route::get('loja/produto', [LojaController::class, 'produtos'])->name('loja.produto');
     Route::get('loja/gestores', [LojaController::class, 'gestores'])->name('loja.gestore');
+    /*Route::get('loja/register', [RegisterLojaController::class, 'create'])->name('loja.register');
+    Route::get('loja/register', [RegisterLojaController::class, 'store'])->name('loja.perform');*/
 
 //Route::get('/loja', [LojaController::class, 'index'] )->name('index');
 
@@ -100,8 +105,8 @@ Route::get('/', function () {return redirect('/dashboard');})->middleware('auth'
     Route::group(['middleware' => 'auth'], function () {
 	/*Route::get('/virtual-reality', [PageController::class, 'vr'])->name('virtual-reality');
 	Route::get('/rtl', [PageController::class, 'rtl'])->name('rtl');*/
-	/*Route::get('/profile', [UserProfileController::class, 'show'])->name('profile');
-	Route::post('/profile', [UserProfileController::class, 'update'])->name('profile.update');
+	Route::get('/profile', [UserProfileController::class, 'show'])->name('profile');
+	/*Route::post('/profile', [UserProfileController::class, 'update'])->name('profile.update');
 	/*Route::get('/profile-static', [PageController::class, 'profile'])->name('profile-static');
 	Route::get('/sign-in-static', [PageController::class, 'signin'])->name('sign-in-static');
 	Route::get('/sign-up-static', [PageController::class, 'signup'])->name('sign-up-static');*/

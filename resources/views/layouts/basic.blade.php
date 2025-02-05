@@ -24,9 +24,11 @@
      <!--Estilo-->
     @stack('styles')
 
+    <link rel="stylesheet" href="{{ asset('banner/styles.css') }}">
     <link rel="stylesheet" href=" {{ asset('layout/css/bootstrap.min.css') }} ">
     <link rel="stylesheet" href=" {{ asset('layout/css/templatemo.css') }} ">
     <link rel="stylesheet" href=" {{ asset('layout/css/custom.css') }} ">
+
 
     <!-- Load fonts style after rendering the layout styles -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
@@ -35,6 +37,7 @@
     <title>{{ config('app.name', 'Preline') }}</title>
 </head>
 <body>
+    <x-banner_cadastro_loja />
     <x-header />
     <main>
         @yield('content')

@@ -50,6 +50,13 @@
                                 </p>
                             </div>
                             <div class="card-footer text-center pt-0 px-lg-2 px-1">
+                                <p class="mb-4 text-sm mx-auto">
+                                    <a href="{{ route('register') }}"
+                                        class="text-primary text-gradient font-weight-bold">Cadastre sua Loja aqui.</a>
+                                </p>
+                            </div>
+
+                            <div class="card-footer text-center pt-0 px-lg-2 px-1">
                                 <p class="mb-4 text-sm mx-auto">Não tem uma conta?
                                     <a href="{{ route('register') }}"
                                         class="text-primary text-gradient font-weight-bold">Inscreva-se</a>

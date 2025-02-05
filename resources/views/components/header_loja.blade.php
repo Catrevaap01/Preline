@@ -36,7 +36,7 @@ $breadcrumb = end($segments); // Pega o último segmento (por exemplo: 'loja')
             <ul class="nav nav-secondary">
               <li class="nav-item active">
                 <a
-                  href="{{ route('painel') }}"
+                  href="{{ route('loja.painel') }}"
                   class="collapsed"
                   aria-expanded="false"
                 >
@@ -47,7 +47,7 @@ $breadcrumb = end($segments); // Pega o último segmento (por exemplo: 'loja')
                 <!--<div class="collapse" id="dashboard">
                   <ul class="nav nav-collapse">
                     <li>
-                      <a href="{{ route('painel') }}">
+                      <a href="{{ route('loja.painel') }}">
                         <span class="sub-item">loja</span>
                       </a>
                     </li>
