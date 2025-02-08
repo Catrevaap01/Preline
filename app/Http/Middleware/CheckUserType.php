@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Middleware;
 
 use Closure;
@@ -13,7 +12,10 @@ class CheckUserType
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
+     * @param  string  $type
+     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function handle(Request $request, Closure $next, $type): Response
     {
@@ -31,21 +33,18 @@ class CheckUserType
             if ($admin && $admin->nivel_acesso >= 1) {
                 return $next($request); // Se for um admin, libera o acesso
             }
-        }else{
-            //return redirect('/')->with('error', 'Acesso negado!');  // Se o tipo de usuário não corresponder ao role, nega acesso
         }
 
         // Se for um 'gestor', verifica a tabela 'usuario_loja' para o nível de acesso da loja
         if ($user->tipo_usuario === 'gestor') {
-            $usuarioLoja = UsuarioLoja::where('id_usuario', $user->id_usuario)
-                                      ->where('id_loja', $request->route('id_loja')) // Considerando que a rota tenha o parâmetro id_loja
-                                      ->first();
+            $usuarioLoja = UsuarioLoja::where('id_usuario', $user->id_usuario)->first();
 
-            if ($usuarioLoja && $usuarioLoja->nivel_acesso >= 2) {
+            session(['id_loja' => $usuarioLoja->id_loja]);
+            //dd(session('id_loja'));
+
+            if ($usuarioLoja && $usuarioLoja->nivel_acesso == 0) {
                 return $next($request); // Se o gestor tiver o nível de acesso adequado para a loja
             }
-        }else{
-            //return redirect('/')->with('error', 'Acesso negado!');  // Se o tipo de usuário não corresponder ao role, nega acesso
         }
 
         // Se for 'user', verifica se tem acesso para usuários comuns

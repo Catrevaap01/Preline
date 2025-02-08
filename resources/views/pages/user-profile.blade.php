@@ -1,15 +1,16 @@
 @extends('layouts.app', ['class' => 'g-sidenav-show bg-gray-100'])
 
 @section('content')
-    @include('layouts.navbars.auth.topnav', ['title' => 'Seu perfil'])
     <div class="card shadow-lg mx-4 card-profile-bottom">
         <div class="card-body p-3">
             <div class="row gx-4">
+                <!--
                 <div class="col-auto">
                     <div class="avatar avatar-xl position-relative">
                         <img src="/img/team-1.jpg" alt="profile_image" class="w-100 border-radius-lg shadow-sm">
                     </div>
                 </div>
+-->
                 <div class="col-auto my-auto">
                     <div class="h-100">
                         <h5 class="mb-1">
@@ -172,7 +173,7 @@
                         <div class="text-center mt-4">
                             <!--<h5>
                             Atividades recentes<span class="font-weight-light">, 10</span>
-                            </h5>-->
+                            </h5>
                             <div class="h6 font-weight-300">
                                 <i class="ni location_pin mr-2"></i>Produto favoritos <span class="font-weight-light">, 5</span>
                             </div>
@@ -181,7 +182,7 @@
                             </div>
                             <div>
                                 <i class="ni education_hat mr-2"></i>5 lojas
-                            </div>
+                            </div>-->
                         </div>
                     </div>
                 </div>

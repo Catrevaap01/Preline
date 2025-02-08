@@ -13,7 +13,14 @@
 <body>
     <div class="container">
         <h2>Formulário de Registro</h2>
-        <form id="registroForm" action="" method="POST" enctype="multipart/form-data">
+        @if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+    </div>
+@endif
+        <form id="registroForm" action="{{ route('loja.perform') }}" method="POST" enctype="multipart/form-data">
+            @csrf <!-- Token CSRF para proteger o formulário contra CSRF -->
             <!-- Divisão do Formulário -->
             <div class="form-container">
                 <!-- Parte Esquerda: Campos do Usuário -->
@@ -37,7 +44,7 @@
                     </div>
                     <div class="form-group">
                         <label for="password_confirmation">Confirmar Senha:</label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Digite sua senha" required>
+                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirme sua senha" required>
                     </div>
                 </div>
 
@@ -78,22 +85,35 @@
 
     <script>
         // Registra o plugin de pré-visualização de imagens
-        FilePond.registerPlugin(FilePondPluginImagePreview);
+        /*document.addEventListener('DOMContentLoaded', function() {
+    // Registra o plugin de pré-visualização de imagens
+    FilePond.registerPlugin(FilePondPluginImagePreview);
 
-        // Inicializando o FilePond para o campo de arquivo
-        FilePond.create(document.querySelector('#imagem_perfil_loja'), {
-            allowMultiple: false,  // Apenas um arquivo
-            maxFileSize: '5MB',    // Tamanho máximo de 5MB
-            acceptedFileTypes: ['image/*'], // Apenas imagens
-            labelIdle: 'Arraste e solte a imagem aqui ou <span class="filepond--label-action">Escolha um arquivo</span>', // Mensagem quando vazio
-            labelFileProcessing: 'Carregando...', // Mensagem de carregamento
-            labelFileProcessingComplete: 'Upload Completo', // Mensagem de upload completado
-            labelFileProcessingError: 'Erro no Upload', // Mensagem de erro
-            labelFileRemove: 'Excluir', // Texto do botão de exclusão
-            credits: false,
-            imagePreviewMinHeight: 44,
-            imagePreviewMaxHeight: 256
-        });
+    // Inicializando o FilePond para o campo de arquivo
+    FilePond.create(document.querySelector('#imagem_perfil_loja'), {
+        allowMultiple: false,  // Apenas um arquivo
+        maxFileSize: '5MB',    // Tamanho máximo de 5MB
+        acceptedFileTypes: ['image/*'], // Apenas imagens
+        labelIdle: 'Arraste e solte a imagem aqui ou <span class="filepond--label-action">Escolha um arquivo</span>',
+        labelFileProcessing: 'Carregando...',
+        labelFileProcessingComplete: 'Upload Completo',
+        labelFileProcessingError: 'Erro no Upload',
+        labelFileRemove: 'Excluir',
+        credits: false,
+        imagePreviewMinHeight: 44,
+        imagePreviewMaxHeight: 256,
+
+        onaddfile: (e) => {
+            console.log('Arquivo adicionado:', e.file);
+        },
+
+        onremovefile: (e) => {
+            console.log('Arquivo removido:', e.file);
+        }
+    });
+});*/
+
+
     </script>
-
+</body>
 </html>

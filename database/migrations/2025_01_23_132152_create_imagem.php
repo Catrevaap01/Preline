@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id("id_imagem");
             $table->string("imagem");
 
-            $table->unsignedBigInteger('id_produto');
+            $table->unsignedBigInteger('id_produto')->nullable();
             $table->foreign('id_produto')->references('id_produto')->on('produto');
 
-            $table->unsignedBigInteger('id_loja');
+            $table->unsignedBigInteger('id_loja')->nullable();
             $table->foreign('id_loja')->references('id_loja')->on('loja');
 
             $table->timestamps();

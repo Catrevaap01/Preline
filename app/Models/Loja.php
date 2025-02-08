@@ -11,6 +11,9 @@ class Loja extends Model implements CodigoGerador
 {
     use HasFactory, Gerador;
 
+    protected $table = 'loja';
+    protected $primaryKey = 'id_loja';
+
     protected $fillable = [
         'codigo_loja',
         'nome',

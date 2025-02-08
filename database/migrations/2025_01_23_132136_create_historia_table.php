@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('historia', function (Blueprint $table) {
     $table->id('id_historia');
 
-    $table->unsignedBigInteger('id_produto');
-    $table->foreign('id_produto')->references('id_produto')->on('produto')->onDelete('cascade');
+    $table->unsignedBigInteger('id_preco');
+    $table->foreign('id_preco')->references('id_preco')->on('preco')->onDelete('cascade');
 
     $table->decimal('preco', 8, 2);
     $table->timestamps();

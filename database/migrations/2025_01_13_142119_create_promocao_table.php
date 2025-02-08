@@ -16,8 +16,8 @@ return new class extends Migration
     $table->datetime('data_inicio');
     $table->datetime('data_fim');
 
-    $table->unsignedBigInteger('id_produto');
-    $table->foreign('id_produto')->references('id_produto')->on('produto')->onDelete('cascade');
+    $table->unsignedBigInteger('id_preco');
+    $table->foreign('id_preco')->references('id_preco')->on('preco')->onDelete('cascade');
 
     $table->string('codigo_promocao');
     $table->decimal('novo_preco', 8, 2);

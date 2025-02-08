@@ -33,8 +33,48 @@
     <!-- Load fonts style after rendering the layout styles -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
     <link rel="stylesheet" href="{{ asset('layout/css/fontawesome.min.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <title>{{ config('app.name', 'Preline') }}</title>
+
+    <style>
+    /* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuração do body para Flexbox */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Garante que o body tenha pelo menos a altura total da janela */
+}
+
+/* Estilos para header, main e footer */
+header,
+footer {
+    background-color: #f8f9fa;
+    padding: 1rem 0;
+}
+
+main {
+    flex: 1; /* Ocupa o espaço disponível entre header e footer */
+    padding: 2rem 0;
+}
+
+/* Centralizando o conteúdo */
+header .container,
+main .container,
+footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+    </style>
 </head>
 <body>
     <x-banner_cadastro_loja />

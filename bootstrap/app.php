@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         // Registrar o middleware com um alias
-        $middleware->alias(['checkUserType' => CheckUserType::class,]);
+        $middleware->alias(['check' => CheckUserType::class,]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
