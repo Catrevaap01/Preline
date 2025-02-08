@@ -94,7 +94,7 @@ use App\Models\Avaliacao;
             <div class="row text-center py-3">
                 <div class="col-lg-6 m-auto">
                     <h1 class="h1">Produtos em destaque</h1>
-                    <p>Nossos produtos melhor avaliados com os melhores preços!</p>
+                    <p>Nossos produtos com os melhores preços!</p>
                 </div>
             </div>
             <!-- Grid de produtos -->
@@ -105,16 +105,17 @@ use App\Models\Avaliacao;
                         <a href="{{ route('produtos.show', $produto->id_produto) }}">
                             <img src="{{ $produto->imagens->first() ? asset($produto->imagens->first()->imagem) : asset('default-image.jpg') }}"
                                  class="card-img-top product-image"
-                                 alt="{{ $produto->nome }}">
+                                 alt="{{ $produto->produto_nome }}">
                         </a>
                         <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-truncate">{{ $produto->nome }}</h5>
+                            <h5 class="card-title text-truncate">{{ $produto->produto_nome }}</h5>
+                            <small>{{ $produto }}</small>
                             <p class="card-text text-muted small">
                                 {{ $produto->descricao_curta }}
                             </p>
                             <!-- Avaliação de Preço -->
                             @auth
-                            @if (auth()->id() != $produto->id_avaliacao_user)
+                            @if (auth()->id() != $produto->id_avaliacao_user && auth()->check())
                             <div class="mt-3" id="avaliacao{{ $produto->id_preco }}">
                                 <label for="avaliacao{{ $produto->id_preco }}">Avaliar Preço:</label>
                                 <div class="rating" data-preco-id="{{ $produto->id_preco }}">
@@ -144,7 +145,7 @@ use App\Models\Avaliacao;
                                     </li>
                                 </ul>
                                 <small>
-                                    @if (auth()->id() == $produto->id_avaliacao_user)
+                                    @if (auth()->check() && auth()->id() == $produto->id_avaliacao_user)
                                     Voce e mais {{ $numAvaliacao -1 }}
 
                                     @else

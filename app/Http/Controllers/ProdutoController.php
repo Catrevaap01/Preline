@@ -227,38 +227,28 @@ class ProdutoController extends Controller
         //return view('produtos.index', compact('produtos'));
     }
 
-    public function buscaSimples(Request $request){
-        $request->validate([
-            'pesquisa' => 'nullable | string| max:255'
-        ]);
+    public function buscaSimples(Request $request)
+{
+    $termo = $request->get('pesquisa');
 
-        $consulta = Produto::query()
-        ->leftJoin('preco','preco.id_produto','=','produto.id_produto')
-        ->leftJoin('categoria','produto.id_categoria','=','categoria.id_categoria')
-        ->leftJoin('loja','loja.id_loja','=','preco.id_loja')
-        ->leftJoin('avaliacao', 'avalicao.id_preco','=','preco.id_preco');
+    $produtos = Produto::with(['precos', 'loja', 'imagens'])
+        ->where('nome', 'LIKE', '%' . $termo . '%')
+        ->limit(10)
+        ->get();
 
-        if($request->pesquisa){
-            $consulta->where('produto.nome','like'.'%'.$request->pesquisa .'%');
-        }
+    $resultados = $produtos->map(function ($produto) {
+        return [
+            'id_produto' => $produto->id_produto,
+            'produto_nome' => $produto->nome,
+            'preco' => $produto->precos->first()->preco ?? null,
+            'imagem' => $produto->imagens->first()->imagem ?? null,
+            //'loja_nome' => $produto->loja->loja_nome ?? null,
+        ];
+    });
 
-        $produtos = $consulta->get();
+    return response()->json($resultados);
+}
 
-        if($produtos->isEmpty()){
-            return response()->json([
-                'status' => false,
-                'data' => [],
-                'message' => 'Nenhuma correspondencia para'.$request->pesquisa
-            ]);
-        }else{
-
-        return response()->json([
-            'status' => true,
-            'data' => $produtos,
-            'message' => 'sucesso produtos encontrados'
-        ]);
-        }
-    }
 
     public function avaliar(Request $request)
     {
@@ -343,12 +333,12 @@ class ProdutoController extends Controller
             ->get();*/
 
 $produtos = Produto::select(
-    'produto.nome',
+    'produto.nome as produto_nome',
     'produto.id_produto',
     'preco.preco',
     'preco.id_preco',
     'categoria.categoria',
-    'loja.nome',
+    'loja.nome as loja_nome',
     'avaliacao.id_usuario as id_avaliacao_user'
 )
 ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
@@ -356,15 +346,16 @@ $produtos = Produto::select(
 ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
 ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
 ->groupBy(
-    'produto.nome',
+    'produto_nome',
     'produto.id_produto',
     'preco.preco',
     'preco.id_preco',
     'categoria.categoria',
-    'loja.nome',
+    'loja_nome',
     'avaliacao.id_usuario'
 )
 ->orderBy('preco.preco', 'asc')
+->limit(3)
 ->get();
 
 

@@ -48,9 +48,8 @@ use App\Models\Avaliacao;
                             </a>
                         </div>
                         <!-- Avaliação de Preço -->
-                        @auth
                         <div class="mt-2" id="avaliacao{{ $produto->id_preco }}">
-                            @if (auth()->id() != $produto->id_avaliacao_user)
+                            @if (auth()->id() != $produto->id_avaliacao_user && auth()->check())
                             <label for="avaliacao{{ $produto->id_preco }}" class="form-label mb-1">Avaliar Preço:</label>
                             <div class="rating d-flex align-items-center" data-preco-id="{{ $produto->id_preco }}">
                                 <i class="far fa-star star" data-value="1"></i>
@@ -60,16 +59,17 @@ use App\Models\Avaliacao;
                                 <i class="far fa-star star" data-value="5"></i>
                             </div>
                             <input type="hidden" id="nota{{ $produto->id_preco }}" value="0">
-                            @endif
+                          @endif
                             @php
                             $numAvaliacao = Avaliacao::quantidadePorPreco($produto->id_preco) ?? 0;
                             @endphp
                             <small>
-                                    @if (auth()->id() == $produto->id_avaliacao_user)
+                                    @if (auth()->id() == $produto->id_avaliacao_user && auth()->check())
                                     Voce e mais {{ $numAvaliacao -1 }}
-
+                                    @else
+                                    {{ $numAvaliacao }}
+                                    @endif
                                  pessoas avaliaram</small>
-                                 @endif
                             @php
                                 $avaliacaoMedia = Avaliacao::mediaPorPreco($produto->id_preco) ?? 0;
                             @endphp
@@ -80,7 +80,6 @@ use App\Models\Avaliacao;
                                 <small class="text-muted">({{ $numAvaliacao }})</small>
                             </div>
                         </div>
-                        @endauth
                     </div>
                 </div>
                 <!-- Rodapé do Card -->

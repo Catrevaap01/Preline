@@ -32,12 +32,18 @@ use App\Http\Middleware\CheckUserType;
 /**
  * Rotas de testes
  */
-Route::get('/teste/buscar', function(){
+/*Route::get('/teste/buscar', function(){
     return view('testes.busca');
-});
+});*/
 
-Route::get('/teste/avaliar', function(){
+/*Route::get('/teste/avaliar', function(){
     return view('testes.avaliar');
+});*/
+
+Route::get('/produto/busca', [ProdutoController::class, 'buscaSimples'])->name('produtos.busca');
+
+Route::get('/teste/header', function(){
+    return view('testes.header_teste');
 });
 //Route::get('/produto/avaliar', [ProdutoController::class, 'avaliar'])->name('produtos.avaliar');
  /**
@@ -47,7 +53,7 @@ Route::get('/teste/avaliar', function(){
 Route::get('/', [ProdutoController::class, 'homeProduto'])->name('home.produtos');
 
 Route::get('/produto/buscar', [ProdutoController::class, 'buscar'])->name('produtos.buscar');
-Route::get('/produto/buscar_simples', [ProdutoController::class, 'buscarSimples'])->name('produtos.buscar.simples');
+Route::post('/produto/busca', [ProdutoController::class, 'buscarSimples'])->name('produtos.busca');
 Route::post('/produto/avaliar', [ProdutoController::class, 'avaliar'])->name('produtos.avaliar');
 Route::get('/produto/{id}', [ProdutoController::class, 'produtoShow'])->name('produtos.show');
 Route::get('/homeproduto', [ProdutoController::class, 'homeProduto'])->name('home.produtos');
