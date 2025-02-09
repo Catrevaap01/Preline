@@ -7,4 +7,4 @@
         <button id="close-banner" class="close-btn" onclick="closeBanner()">×</button>
     </div>
 
-    <script src="{{ asset('banner/script.js')}}"></script>
+    <!--<script src="{{ asset('banner/script.js')}}"></script>-->

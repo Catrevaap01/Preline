@@ -1,27 +1,38 @@
-// Função para exibir o banner com animação após 3 segundos
-window.onload = function() {
+ // Função para fechar o banner com animação
+ function closeBanner() {
     var banner = document.getElementById('banner');
-    banner.style.transition = 'top 0.6s ease-in-out, opacity 0.6s ease'; // Definir transição no carregamento
-    setTimeout(function() {
-        banner.style.top = '0'; // Faz o banner deslizar para o topo com animação
-        banner.style.opacity = '1'; // Torna o banner visível
-    }, 3000); // Atraso de 3 segundos
-};
-
-// Função para fechar o banner com animação
-function closeBanner() {
-    var banner = document.getElementById('banner');
-    banner.style.top = '-80px'; // Faz o banner deslizar para fora da tela
-    banner.style.opacity = '0'; // Torna o banner invisível
-}
-
-setTimeout(function() {
-    var banner = document.getElementById('banner');
-    closeBanner();
     if (banner) {
-        setTimeout(function(){
-            banner.remove()
-        }, 5000);
+      banner.style.top = '-80px';
+      banner.style.opacity = '0';
+      // Remove o banner após a animação (600ms)
+      setTimeout(function() {
+        banner.remove();
+      }, 600);
     }
+  }
 
-}, 20000); // Atraso de 10 segundos para fechar o banner automaticamente
+  // Verifica se o banner já foi exibido
+  if (!localStorage.getItem('bannerShown')) {
+    // Marca que o banner já foi exibido (para as próximas visitas)
+    localStorage.setItem('bannerShown', 'true');
+
+    // Exibe o banner após 3 segundos
+    setTimeout(function() {
+      var banner = document.getElementById('banner');
+      if (banner) {
+        banner.style.top = '0';
+        banner.style.opacity = '1';
+      }
+    }, 3000);
+
+    // Fecha automaticamente o banner após 20 segundos
+    setTimeout(function() {
+      closeBanner();
+    }, 20000);
+  } else {
+    // Se já foi exibido, remove imediatamente (ou não renderiza)
+    var banner = document.getElementById('banner');
+    if (banner) {
+      banner.style.display = 'none';
+    }
+  }

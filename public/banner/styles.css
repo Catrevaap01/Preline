@@ -1,73 +1,68 @@
-/* Estilos do Banner */
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-/* Estilos do Banner */
-.banner {
+ /* Estilos do Banner */
+ .banner {
     display: flex;
-    background-color: #2c3e50;
-    /*Azulescurosofisticado*/color: #fff;
+    background-color: #2c3e50; /* Azul escuro sofisticado */
+    color: #fff;
     font-family: 'Arial', sans-serif;
     font-size: 16px;
     text-align: center;
     padding: 20px 30px;
     position: fixed;
-    top: -80px;
-    /*Começaforadatela*/left: 0;
+    top: -80px; /* Fora da tela inicialmente */
+    left: 0;
     width: 100%;
     z-index: 1000;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     border-radius: 0 0 22px 22px;
-    /*Bordasarredondadasnotopo*/opacity: 0;
+    opacity: 0;
     transition: top 0.6s ease-in-out, opacity 0.3s ease;
-}
+  }
 
-/* Animação de Entrada */
-@keyframes slideIn {
+  /* Caso queira usar animação keyframes (opcional) */
+  @keyframes slideIn {
     0% {
-        top: -80px;
-        opacity: 0;
+      top: -80px;
+      opacity: 0;
     }
     100% {
-        top: 0;
-        opacity: 1;
+      top: 0;
+      opacity: 1;
     }
-}
+  }
 
-.banner-content {
+  .banner-content {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 15px;
-    flex-wrap: wrap; /* Garante que o conteúdo não quebre em dispositivos pequenos */
+    flex-wrap: wrap;
     margin: 7px;
-}
+    width: 100%;
+  }
 
-.banner-message {
+  .banner-message {
     font-size: 18px;
-    font-weight: 500; /* Peso de fonte mais suave */
-    max-width: 80%; /* Garante que o texto não ocupe toda a largura da tela em dispositivos pequenos */
+    font-weight: 500;
+    max-width: 80%;
     margin-bottom: 10px;
-}
+  }
 
-.banner-link {
-    background-color: #16a085;
-    /*Cordedestaqueverde-azulado*/color: white;
+  .banner-link {
+    background-color: #16a085; /* Verde-azulado de destaque */
+    color: white;
     padding: 10px 25px;
     text-decoration: none;
     border-radius: 5px;
     font-size: 16px;
     transition: background-color 0.9s ease, transform 0.9s ease;
-}
+  }
 
-.banner-link:hover {
+  .banner-link:hover {
     background-color: #1abc9c;
-    transform: scale(1.05); /* Efeito sutil de aumentar o botão */
-}
+    transform: scale(1.05);
+  }
 
-.close-btn {
+  .close-btn {
     position: absolute;
     top: 0;
     right: 0;
@@ -78,41 +73,37 @@
     cursor: pointer;
     padding: 5px 10px;
     border-radius: 30%;
-}
+  }
 
-.close-btn:hover {
+  .close-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
-    color: #1abc9c; /* Cor mais suave no hover */
-}
+    color: #1abc9c;
+  }
 
-/* Media Queries para Responsividade */
-@media screen and (max-width: 768px) {
+  /* Media Queries para Responsividade */
+  @media screen and (max-width: 768px) {
     .banner {
-        padding: 15px 20px;
+      padding: 15px 20px;
     }
-
     .banner-message {
-        font-size: 16px; /* Reduz o tamanho da fonte em telas menores */
-        max-width: 100%; /* O texto pode ocupar toda a largura em telas menores */
+      font-size: 16px;
+      max-width: 100%;
     }
-
     .banner-link {
-        font-size: 14px;
-        padding: 8px 20px; /* Botão mais estreito em telas menores */
+      font-size: 14px;
+      padding: 8px 20px;
     }
-
     .close-btn {
-        font-size: 20px; /* Botão de fechar um pouco menor */
+      font-size: 20px;
     }
-}
+  }
 
-@media screen and (max-width: 480px) {
+  @media screen and (max-width: 480px) {
     .banner-message {
-        font-size: 14px; /* Texto ainda menor em telas muito pequenas */
+      font-size: 14px;
     }
-
     .banner-link {
-        font-size: 12px;
-        padding: 6px 15px; /* Botão mais compacto em dispositivos pequenos */
+      font-size: 12px;
+      padding: 6px 15px;
     }
-}
+  }

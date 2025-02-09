@@ -64,6 +64,12 @@
               </ul>
             </div>
           </li>
+          <li class="nav-item">
+            <a data-bs-toggle="" href="/">
+            <i class="fas fa-home"></i>
+              <p>Ir para Site</p>
+            </a>
+          </li>
           <li class="collapsed">
             <!-- Botão de Logout atualizado para usar classes do Bootstrap -->
             <form action="{{ route('logout') }}" method="POST">

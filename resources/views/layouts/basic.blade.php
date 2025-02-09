@@ -24,7 +24,6 @@
      <!--Estilo-->
     @stack('styles')
 
-    <link rel="stylesheet" href="{{ asset('banner/styles.css') }}">
     <link rel="stylesheet" href=" {{ asset('layout/css/bootstrap.min.css') }} ">
     <link rel="stylesheet" href=" {{ asset('layout/css/templatemo.css') }} ">
     <link rel="stylesheet" href=" {{ asset('layout/css/custom.css') }} ">
@@ -35,6 +34,8 @@
     <link rel="stylesheet" href="{{ asset('layout/css/fontawesome.min.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ asset('banner/styles.css') }}">
 
     <title>{{ config('app.name', 'Preline') }}</title>
 
@@ -90,6 +91,7 @@ footer .container {
     <script src="{{asset('layout/js/bootstrap.bundle.min.js') }} "></script>
     <script src="{{asset('layout/js/templatemo.js') }}"></script>
     <script src="{{asset('layout/js/custom.js') }}"></script>
+    <script src="{{ asset('banner/script.js')}}"></script>
     <!-- End Script -->
 </body>
 </html>
