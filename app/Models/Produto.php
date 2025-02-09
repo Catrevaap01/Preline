@@ -32,4 +32,12 @@ class Produto extends Model
     {
         return $this->hasMany(ImagemProduto::class, 'id_produto', 'id_produto');
     }
+
+    public function favoritos(){
+        return $this->hasMany(Favorito::class, 'id_produto');
+    }
+
+    public function notificacoes(){
+        return $this->hasMany(Notificacao::class, 'id_produto');
+    }
 }

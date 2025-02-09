@@ -84,15 +84,16 @@ class RegisterLojaController extends Controller
         event(new Registered($user));
         Auth::login($user);
 
-        return redirect()->route('loja.painel');
+        return redirect()->route('loja.produto');
         //return response()->json(['message' => 'Loja e usuário cadastrados com sucesso.']);
 
     } catch (\Exception $e) {
         DB::rollBack();
-        //return back()->with('message', 'erro ao registrar loja!');
+
+        return back()->with('error', 'erro ao registrar loja! Tente mais tarde');
 
         //return redirect('/');
-        return response()->json(['error' => 'Falha ao cadastrar loja e/ou usuário.', 'details' => $e->getMessage()], 500);
+        //return response()->json(['error' => 'Falha ao cadastrar loja e/ou usuário.', 'details' => $e->getMessage()], 500);
     }
 }
 

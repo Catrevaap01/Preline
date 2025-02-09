@@ -52,4 +52,16 @@ class User extends Authenticatable implements CodigoGerador
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function notificacoes(){
+        return $this->hasMany(Notificacao::class, 'id_usuario');
+    }
+
+    public function favoritos(){
+        return $this->hasMany(Favorito::class, 'id_usuario');
+    }
+
+    public function admins(){
+        return $this->belongsTo(Admin::class, 'id_usuario');
+    }
 }

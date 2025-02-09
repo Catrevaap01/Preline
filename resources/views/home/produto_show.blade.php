@@ -61,7 +61,7 @@
 
                     <div class="mb-4">
                         <h5>Descrição do Produto:</h5>
-                        <p class="text-muted">{{ $produtos->descricao ?? 'Nenhuma descrição disponível' }}</p>
+                        <p class="text-muted">{{ $produtos->precos->first()->descricao ?? 'Nenhuma descrição disponível' }}</p>
                     </div>
                 </div>
             </div>

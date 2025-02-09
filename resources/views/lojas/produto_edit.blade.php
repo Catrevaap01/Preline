@@ -1,6 +1,25 @@
 @extends('layouts.layout_loja')
 
+@section('styles')
+    <style>
+     main{
+    height: 400px;
+    overflow: auto;
+    }
+    </style>
+@endsection
+
 @section('content')
+@if(session('message'))
+    <div class="alert alert-success">
+        {{ session('message') }}
+    </div>
+@endif
+@if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
     <div class="container my-5">
         <div class="row">
             <div class="col-lg-8 mx-auto">
@@ -62,7 +81,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12 mt-4">
+                            <div class="col-md-12 mt-4" style="position: absolute; top: 0;">
                                 <button type="submit" class="btn btn-primary">Salvar Alterações</button>
                             </div>
                         </div>

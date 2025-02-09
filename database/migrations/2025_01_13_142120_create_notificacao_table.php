@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('notificacao', function (Blueprint $table){
             $table->id('id_notificacao');
-            $table->string('tipo_notificacao');
+            //$table->string('tipo_notificacao');
 
             $table->unsignedBigInteger('id_produto');
             $table->foreign('id_produto')->references('id_produto')->on('produto')->onDelete('cascade');
+
+            $table->unsignedBigInteger('id_usuario');
+            $table->foreign('id_usuario')->references('id_usuario')->on('conta_usuario')->onDelete('cascade');
 
             $table->timestamps();
         });

@@ -37,13 +37,17 @@ class ProdutoController extends Controller
                 'categoria.categoria',
                 'loja.nome as loja_nome',
                 'avaliacao.id_usuario as id_avaliacao_user',
-                'imagem_produto.imagem'
+                'imagem_produto.imagem',
+                'favorito.id_usuario as fav',
+                'notificacao.id_usuario as alerta'
             )
             ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
             ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
             ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
             ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
             ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
+            ->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
+            ->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
             ->groupBy(
                 'produto_nome',
                 'produto.id_produto',
@@ -52,7 +56,9 @@ class ProdutoController extends Controller
                 'categoria.categoria',
                 'loja_nome',
                 'avaliacao.id_usuario',
-                'imagem_produto.imagem'
+                'imagem_produto.imagem',
+                'fav',
+                'alerta'
             )
             ->orderBy('preco.preco', 'asc')
             ->limit(4)
@@ -339,12 +345,16 @@ $produtos = Produto::select(
     'preco.id_preco',
     'categoria.categoria',
     'loja.nome as loja_nome',
-    'avaliacao.id_usuario as id_avaliacao_user'
+    'avaliacao.id_usuario as id_avaliacao_user',
+    'favorito.id_usuario as fav',
+    'notificacao.id_usuario as alerta'
 )
 ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
 ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
 ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
 ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
+->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
+->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
 ->groupBy(
     'produto_nome',
     'produto.id_produto',
@@ -352,7 +362,9 @@ $produtos = Produto::select(
     'preco.id_preco',
     'categoria.categoria',
     'loja_nome',
-    'avaliacao.id_usuario'
+    'avaliacao.id_usuario',
+    'fav',
+    'alerta'
 )
 ->orderBy('preco.preco', 'asc')
 ->limit(3)

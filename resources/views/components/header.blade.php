@@ -27,6 +27,13 @@
                             <a class="nav-link" href="{{ route('sobre.index') }}"><i class="fas fa-info-circle"></i> Sobre</a>
                         </li>
 
+                        <!-- Novo Item de Menu para Busca Mobile -->
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
+                                <i class="fas fa-search"></i> Buscar
+                            </a>
+                        </li>
+
                         @guest
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('login.perform') }}">Entrar</a>
@@ -39,7 +46,7 @@
                 </div>
 
                 <div class="navbar align-self-center d-flex">
-                    <!-- Campo de Busca (Desktop) -->
+                    <!-- Campo de Busca (Desktop) - Modificado para ocultar no mobile -->
                     <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal"
                         data-bs-target="#templatemo_search">
                         <i class="fa fa-fw fa-search text-dark mr-2"></i>

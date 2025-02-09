@@ -13,10 +13,14 @@
 <body>
     <div class="container">
         <h2>Formulário de Registro</h2>
-        @if(session('error'))
+        @if(session('message'))
+    <div class="alert alert-success">
+        {{ session('message') }}
+    </div>
+@endif
+@if(session('error'))
     <div class="alert alert-danger">
         {{ session('error') }}
-    </div>
     </div>
 @endif
         <form id="registroForm" action="{{ route('loja.perform') }}" method="POST" enctype="multipart/form-data">

@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('preco', function (Blueprint $table) {
             $table->id("id_preco");
             $table->string("codigo_preco")->unique();
-            $table->decimal("preco",8,3);
+            $table->double("preco");
             $table->unsignedInteger("quantidade_estoque");
             $table->boolean("disponibilidade");
+            $table->string('decricacao')->nullable();
 
             $table->unsignedBigInteger('id_produto');
             $table->foreign('id_produto')->references('id_produto')->on('produto')->onDelete('cascade');

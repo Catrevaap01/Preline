@@ -1,16 +1,19 @@
 @extends('layouts.layout_loja')
-@section('styles')
-    <style>
-     main{
-    height: 400px;
-    overflow: auto;
-    }
-    </style>
-@endsection
+
 @section('content')
+@if(session('message'))
+    <div class="alert alert-success">
+        {{ session('message') }}
+    </div>
+@endif
+@if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
     <div class="container my-5">
         <div class="row">
-            <div class="col-lg-8 mx-auto">
+            <div class="col-lg-8 mx-auto" style="width: 100%;">
                 <div class="form-section p-4 mb-4">
                     <!-- Formulário de Cadastro -->
                     <form id="productForm" action="{{ route('loja.criar.produto') }}" method="POST" enctype="multipart/form-data">
@@ -60,6 +63,11 @@
                                 <input type="number" name="quantidade_estoque" class="form-control" required>
                             </div>
 
+                            <div class="col-md-6">
+                            <label class="form-label">Descrição <span class="text-danger">*</span></label>
+                            <textarea name="descricao" class="form-control" rows="4" required></textarea>
+                            </div>
+
                             <div class="col-12" style="overflow: auto; width: 400px;">
                                 <label class="form-label">Imagens do Produto</label>
                                 <div class="image-preview p-3 text-center">
@@ -74,7 +82,7 @@
                         </div>
 
                         <!-- Botões de Ação -->
-                        <div class="d-flex justify-content-end gap-2 mt-4" style="position: absolute; top: 0;">
+                        <div class="d-flex justify-content-end gap-2 mt-4" style="position: absolute; top: 0; right: 4%;">
                             <!-- Botão Limpar -->
                             <button type="reset" class="btn btn-secondary" onclick="limparFormulario()">
                                 <i class="fas fa-eraser me-2"></i>Limpar

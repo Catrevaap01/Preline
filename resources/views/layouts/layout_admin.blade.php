@@ -53,6 +53,44 @@
 
 
     <title>{{ config('app.name', 'Preline') }}</title>
+
+    <style>
+    /* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuração do body para Flexbox */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Garante que o body tenha pelo menos a altura total da janela */
+}
+
+/* Estilos para header, main e footer */
+header,
+footer {
+    background-color: #f8f9fa;
+    padding: 1rem 0;
+}
+
+main {
+    flex: 1; /* Ocupa o espaço disponível entre header e footer */
+    padding: 2rem 0;
+}
+
+/* Centralizando o conteúdo */
+header .container,
+main .container,
+footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+    </style>
 </head>
 <body>
     <x-header_admin />

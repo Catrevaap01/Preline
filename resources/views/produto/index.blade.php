@@ -1,5 +1,5 @@
 @php
-use App\Models\Avaliacao;
+    use App\Models\Avaliacao;
 @endphp
 @extends('layouts.basic')
 
@@ -10,7 +10,7 @@ use App\Models\Avaliacao;
     <div class="row g-2" id="produtos-grid">
         @foreach($produtos as $produto)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-3">
+            <div class="card h-100 border-0 shadow-sm rounded-3 hover-effect">
                 <!-- Imagem do Produto -->
                 <div class="position-relative">
                     <img src="{{ asset($produto->imagem ?? 'default.jpg') }}"
@@ -23,6 +23,15 @@ use App\Models\Avaliacao;
                     @if(isset($produto->desconto) && $produto->desconto > 0)
                     <span class="badge bg-danger position-absolute top-0 end-0 m-2">-{{ $produto->desconto }}%</span>
                     @endif
+                    <!-- Botões de Favoritar e Alertas (posicionados sobre a imagem) -->
+                    <div class="card-icons">
+                        <button class="btn {{ (isset($produto->fav) && $produto->fav) ? 'btn-danger' : 'btn-outline-danger' }} btn-sm favorite-btn" data-id="{{ $produto->id_produto }}">
+                            <i class="{{ (isset($produto->favorito) && $produto->favorito) ? 'fas' : 'far' }} fa-heart"></i>
+                        </button>
+                        <button class="btn {{ (isset($produto->alerta) && $produto->alerta) ? 'btn-warning' : 'btn-outline-warning' }} btn-sm alert-btn" data-id="{{ $produto->id_produto }}">
+                            <i class="{{ (isset($produto->alerta) && $produto->alerta) ? 'fas' : 'far' }} fa-bell"></i>
+                        </button>
+                    </div>
                 </div>
                 <!-- Corpo do Card -->
                 <div class="card-body d-flex flex-column p-2">
@@ -49,7 +58,7 @@ use App\Models\Avaliacao;
                         </div>
                         <!-- Avaliação de Preço -->
                         <div class="mt-2" id="avaliacao{{ $produto->id_preco }}">
-                            @if (auth()->id() != $produto->id_avaliacao_user && auth()->check())
+                            @if (auth()->check() && auth()->id() != $produto->id_avaliacao_user)
                             <label for="avaliacao{{ $produto->id_preco }}" class="form-label mb-1">Avaliar Preço:</label>
                             <div class="rating d-flex align-items-center" data-preco-id="{{ $produto->id_preco }}">
                                 <i class="far fa-star star" data-value="1"></i>
@@ -59,17 +68,18 @@ use App\Models\Avaliacao;
                                 <i class="far fa-star star" data-value="5"></i>
                             </div>
                             <input type="hidden" id="nota{{ $produto->id_preco }}" value="0">
-                          @endif
+                            @endif
                             @php
-                            $numAvaliacao = Avaliacao::quantidadePorPreco($produto->id_preco) ?? 0;
+                                $numAvaliacao = Avaliacao::quantidadePorPreco($produto->id_preco) ?? 0;
                             @endphp
                             <small>
-                                    @if (auth()->id() == $produto->id_avaliacao_user && auth()->check())
-                                    Voce e mais {{ $numAvaliacao -1 }}
-                                    @else
+                                @if (auth()->check() && auth()->id() == $produto->id_avaliacao_user)
+                                    Você e mais {{ $numAvaliacao - 1 }}
+                                @else
                                     {{ $numAvaliacao }}
-                                    @endif
-                                 pessoas avaliaram</small>
+                                @endif
+                                pessoas avaliaram
+                            </small>
                             @php
                                 $avaliacaoMedia = Avaliacao::mediaPorPreco($produto->id_preco) ?? 0;
                             @endphp
@@ -90,9 +100,6 @@ use App\Models\Avaliacao;
         </div>
         @endforeach
     </div>
-</div>
-
-
 
     <!-- Paginação Estilizada -->
     <div class="mt-5" id="pagination">
@@ -103,9 +110,8 @@ use App\Models\Avaliacao;
 <!-- Scripts -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-
-    // Lógica de Avaliação com AJAX
     $(document).ready(function() {
+        // Lógica de Avaliação com AJAX
         $('.star').on('click', function() {
             let precoId = $(this).closest('.rating').data('preco-id');
             let ratingValue = $(this).data('value');
@@ -120,11 +126,11 @@ use App\Models\Avaliacao;
                     nota: ratingValue,
                 },
                 success: function(response) {
-                    //alert('Avaliação registrada com sucesso!');
+                    // Atualiza a área de avaliação com as estrelas atualizadas
                     $('#avaliacao' + precoId).find('.rating').html(response.stars_html);
                 },
                 error: function() {
-                    //alert('Erro ao registrar a avaliação.');
+                    // Em caso de erro, você pode exibir uma mensagem se desejar
                 }
             });
 
@@ -133,8 +139,79 @@ use App\Models\Avaliacao;
             $(this).prevAll().addClass('fas').removeClass('far');
             $(this).addClass('fas').removeClass('far');
         });
-    });
 
+        // Lógica para o botão de Favoritar (toggle: adiciona se não existir, remove se já estiver)
+        $('.favorite-btn').on('click', function() {
+            let button = $(this);
+            let productId = button.data('id');
+            // Define a URL conforme o estado atual (se possui a classe btn-danger, está favoritado)
+            let url = button.hasClass('btn-danger')
+                        ? '{{ route('favoritos.remover') }}'
+                        : '{{ route('favoritos.adicionar') }}';
+
+            $.ajax({
+                url: url,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    id_produto: productId,
+                },
+                success: function(response) {
+                    // Alterna visualmente o botão Favoritar
+                    if (button.hasClass('btn-danger')) {
+                        button.removeClass('btn-danger').addClass('btn-outline-danger');
+                    } else {
+                        button.removeClass('btn-outline-danger').addClass('btn-danger');
+                    }
+                    let icon = button.find('i');
+                    if (icon.hasClass('fas')) {
+                        icon.removeClass('fas').addClass('far');
+                    } else {
+                        icon.removeClass('far').addClass('fas');
+                    }
+                },
+                error: function() {
+                    // Trate o erro conforme necessário
+                }
+            });
+        });
+
+        // Lógica para o botão de Alertas (toggle: adiciona se não existir, remove se já estiver)
+        $('.alert-btn').on('click', function() {
+            let button = $(this);
+            let productId = button.data('id');
+            // Define a URL conforme o estado atual (se possui a classe btn-warning, alerta está ativo)
+            let url = button.hasClass('btn-warning')
+                        ? '{{ route('alertas.remover') }}'
+                        : '{{ route('alertas.adicionar') }}';
+
+            $.ajax({
+                url: url,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    id_produto: productId,
+                },
+                success: function(response) {
+                    // Alterna visualmente o botão de Alertas
+                    if (button.hasClass('btn-warning')) {
+                        button.removeClass('btn-warning').addClass('btn-outline-warning');
+                    } else {
+                        button.removeClass('btn-outline-warning').addClass('btn-warning');
+                    }
+                    let icon = button.find('i');
+                    if (icon.hasClass('fas')) {
+                        icon.removeClass('fas').addClass('far');
+                    } else {
+                        icon.removeClass('far').addClass('fas');
+                    }
+                },
+                error: function() {
+                    // Trate o erro conforme necessário
+                }
+            });
+        });
+    });
 </script>
 
 <!-- Estilos CSS -->
@@ -182,6 +259,14 @@ use App\Models\Avaliacao;
     .card-footer {
         background-color: #f8f9fa;
     }
+    /* Estilos para os botões de ícones sobre a imagem */
+    .card-icons {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+        display: flex;
+        gap: 5px;
+    }
 </style>
-
 @endsection

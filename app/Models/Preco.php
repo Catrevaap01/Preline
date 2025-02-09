@@ -17,6 +17,7 @@ class Preco extends Model
             'preco',
             'quantidade_estoque',
             'disponibilidade',
+            'descricao',
             'id_produto',
             'id_loja'
         ];

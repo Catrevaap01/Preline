@@ -64,6 +64,7 @@ class LojaController extends Controller
                 'preco' => 'required|numeric',
                 'quantidade_estoque' => 'required|integer',
                 'disponibilidade' => 'required|boolean',
+                'descricao' => 'nullable|string|max:300',
                 'imagem.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:5048'
             ]);
 
@@ -88,6 +89,7 @@ class LojaController extends Controller
                     'preco' => $validated['preco'],
                     'quantidade_estoque' => $validated['quantidade_estoque'],
                     'disponibilidade' => (Bool)$validated['disponibilidade'],
+                    'descricao' => $validated['descricao'],
                     'id_produto' => $produto->id_produto,
                     'id_loja' => session('id_loja'),
                 ]);
@@ -121,7 +123,8 @@ class LojaController extends Controller
             } catch (\Exception $e) {
                 // Caso algo dê errado, faz rollback de todas as operações
                 DB::rollBack();
-                return back()->with('message', 'erro ao registrar produto!');
+                $m = $e->getMessage();
+                return back()->with('error', "'erro ao registrar produto!' $m");
                 //return response()->json(['status' => 'erro', 'message' => $e->getMessage()], 500);
         }
 
@@ -141,6 +144,8 @@ class LojaController extends Controller
         ->whereHas('precos', function ($query) {
             $query->where('id_loja', session('id_loja')); // Garante que a loja tem preço associado ao produto
         })->findOrFail($id); // Define o número de itens por página
+
+        //$historia = Historia::where('id_preco',$id_preco);
 
     //dd($produtos);
 
@@ -167,6 +172,7 @@ public function produtoUpdate(Request $request, $id)
         'preco' => 'required|numeric',
         'quantidade_estoque' => 'required|integer',
         'disponibilidade' => 'required|boolean',
+        'descricao' => 'nullable|string',
         'imagem.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048'
     ]);
 
@@ -196,6 +202,7 @@ public function produtoUpdate(Request $request, $id)
                 'preco' => $validated['preco'],
                 'quantidade_estoque' => $validated['quantidade_estoque'],
                 'disponibilidade' => (bool)$validated['disponibilidade'],
+                'descicao' => $validated['descricao']
             ]);
         }
 
@@ -221,13 +228,13 @@ public function produtoUpdate(Request $request, $id)
 
         // Commit da transação se tudo der certo
         DB::commit();
-
-        return response()->json(['status' => 'sucesso', 'message' => 'Produto atualizado com sucesso!']);
+        return back()->with('message', 'Produto atualizado com sucesso!');
+        //return response()->json(['status' => 'sucesso', 'message' => 'Produto atualizado com sucesso!']);
     } catch (\Exception $e) {
         // Caso algo dê errado, faz rollback de todas as operações
         DB::rollBack();
-
-        return response()->json(['status' => 'erro', 'message' => $e->getMessage()], 500);
+        return back()->with('error', 'nao foi possivel atualizado com sucesso!');
+        ///return response()->json(['status' => 'erro', 'message' => $e->getMessage()], 500);
     }
 }
 
