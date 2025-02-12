@@ -18,9 +18,9 @@ class AdminSeeder extends Seeder
         // Criando um usuário admin
         $user = DB::table('conta_usuario')->insertGetId([
             'codigo_usuario' => 'codigo123',
-            'nome' => 'Administrador Exemplo',
+            'nome' => 'Administrador',
             'email' => 'admin@preline.com',
-            'password' => bcrypt('senha123'),
+            'password' => bcrypt('root1234'),
             'tipo_usuario' => 'admin'
         ]);
 

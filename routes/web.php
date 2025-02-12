@@ -64,9 +64,11 @@ Route::post('/produto/avaliar', [ProdutoController::class, 'avaliar'])->name('pr
 Route::get('/produto/{id}', [ProdutoController::class, 'produtoShow'])->name('produtos.show');
 Route::get('/homeproduto', [ProdutoController::class, 'homeProduto'])->name('home.produtos');
 
+Route::post('/usuario/buscar/favoritos', [UsuarioController::class, 'buscarFavorito'])->name('favoritos.busca');
 Route::post('/usuario/favoritos', [UsuarioController::class, 'addFavorito'])->name('favoritos.adicionar');
 Route::post('/usuario/favoritos/remove', [UsuarioController::class, 'removeFavorito'])->name('favoritos.remover');
 
+Route::post('/usuario/buscar/alertas', [UsuarioController::class, 'buscarAlerta'])->name('alertas.busca');
 Route::post('/usuario/alertas', [UsuarioController::class, 'addAlerta'])->name('alertas.adicionar');
 Route::post('/usuario/alertas/remove', [UsuarioController::class, 'removeAlerta'])->name('alertas.remover');
 

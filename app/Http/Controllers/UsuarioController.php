@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Favorito;
 use App\Models\Notificacao;
 use App\Models\Admin;
+use App\Models\Produto;
 
 class UsuarioController extends Controller
 {
@@ -118,4 +119,101 @@ class UsuarioController extends Controller
             return response()->json(['status' => false, 'message' => 'erro, nao foi possivel criar admin']);
         }
     }
+
+    /** Esta função busca os produtos favoritos de um usuário específico.
+     * Ela utiliza o ID do usuário para consultar o banco de dados e retornar uma lista de
+     * produtos que foram marcados como favoritos pelo usuário.
+    */
+    public function buscarFavorito() {
+        $favoritos = Produto::select(
+            'produto.nome as produto_nome',
+            'produto.id_produto',
+            'preco.preco',
+            'preco.id_preco',
+            'categoria.categoria',
+            'loja.nome as loja_nome',
+            'avaliacao.id_usuario as id_avaliacao_user',
+            'imagem_produto.imagem',
+            'favorito.id_usuario as fav',
+        )
+        ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
+        ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
+        ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
+        ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
+        ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
+        ->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
+        ->groupBy(
+            'produto_nome',
+            'produto.id_produto',
+            'preco.preco',
+            'preco.id_preco',
+            'categoria.categoria',
+            'loja_nome',
+            'avaliacao.id_usuario',
+            'imagem_produto.imagem',
+            'fav'
+        )
+        ->where('favorito.id_usuario',auth()->id())
+        ->orderBy('preco.preco', 'asc')
+        ->limit(4)
+        ->paginate(10);
+        /*if (auth()->check()) {
+            $favoritos = Produto::with('precos', 'favoritos')
+                ->whereHas('favoritos', function ($query) {
+                    $query->where('id_usuario', auth()->id());
+                })->get();
+
+                //dd($favoritos);
+        } else {
+            $favoritos = collect(); // ou [] para uma coleção vazia
+        }*/
+        return view('usuario.favorito', compact('favoritos'));
+    }
+
+    public function buscarAlerta() {
+        $alertas = Produto::select(
+            'produto.nome as produto_nome',
+            'produto.id_produto',
+            'preco.preco',
+            'preco.id_preco',
+            'categoria.categoria',
+            'loja.nome as loja_nome',
+            'avaliacao.id_usuario as id_avaliacao_user',
+            'imagem_produto.imagem',
+            'notificacao.id_usuario as alerta'
+        )
+        ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
+        ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
+        ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
+        ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
+        ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
+        ->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
+        ->groupBy(
+            'produto_nome',
+            'produto.id_produto',
+            'preco.preco',
+            'preco.id_preco',
+            'categoria.categoria',
+            'loja_nome',
+            'avaliacao.id_usuario',
+            'imagem_produto.imagem',
+            'alerta'
+        )
+        ->where('notificacao.id_usuario',auth()->id())
+        ->orderBy('preco.preco', 'asc')
+        ->limit(4)
+        ->paginate(10);
+        /*if (auth()->check()) {
+            $favoritos = Produto::with('precos', 'favoritos')
+                ->whereHas('favoritos', function ($query) {
+                    $query->where('id_usuario', auth()->id());
+                })->get();
+
+                //dd($favoritos);
+        } else {
+            $favoritos = collect(); // ou [] para uma coleção vazia
+        }*/
+        return view('usuario.alerta', compact('alertas'));
+    }
+
 }
