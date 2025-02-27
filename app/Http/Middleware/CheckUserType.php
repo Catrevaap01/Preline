@@ -30,6 +30,8 @@ class CheckUserType
         if ($user->tipo_usuario === 'admin') {
             $admin = Admin::where('id_usuario', $user->id_usuario)->first();
 
+            //dd( $admin);
+
             if ($admin && $admin->nivel_acesso >= 1) {
                 return $next($request); // Se for um admin, libera o acesso
             }

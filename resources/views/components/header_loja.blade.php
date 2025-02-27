@@ -1,5 +1,3 @@
-
-
 <div class="wrapper">
   <!-- Sidebar -->
   <div class="sidebar" data-background-color="dark">
@@ -105,6 +103,5 @@
             <i class="gg-more-vertical-alt"></i>
           </button>
         </div>
-        <!-- End Logo Header -->
       </div>
 

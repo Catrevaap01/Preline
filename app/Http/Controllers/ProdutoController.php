@@ -61,8 +61,7 @@ class ProdutoController extends Controller
                 'alerta'
             )
             ->orderBy('preco.preco', 'asc')
-            ->limit(4)
-                ->paginate(10);
+                ->paginate(12);
 
 
         //dd($produtos);

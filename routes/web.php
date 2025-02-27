@@ -78,9 +78,11 @@ Route::get('lojaregister', [RegisterLojaController::class, 'create'])->name('loj
 Route::post('lojaregistared', [RegisterLojaController::class, 'store'])->name('loja.perform');
 
 Route::middleware(['auth', 'check:admin'])->prefix('adm')->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('admin');
+    Route::get('/', [AdminController::class, 'user'])->name('admin');
     Route::get('/usuario', [AdminController::class, 'user'])->name('adm.user');
     Route::get('/loja', [AdminController::class, 'loja'])->name('adm.loja');
+    Route::resource('users', AdminController::class)->except(['create', 'store', 'update']);
+    Route::resource('lojas', AdminController::class);
 });
 
 Route::middleware(['auth', 'check:gestor'])->prefix('loja')->group(function () {
@@ -94,7 +96,7 @@ Route::middleware(['auth', 'check:gestor'])->prefix('loja')->group(function () {
     Route::get('/produto/{id}', [LojaController::class, 'produtoShow'])->name('loja.produto.show');
 Route::get('/produto/{id}/edit', [LojaController::class, 'produtoEdit'])->name('loja.produto.edit');
 Route::put('/produto/{id}', [LojaController::class, 'produtoUpdate'])->name('loja.produto.update');
-Route::delete('/produto/{id}', [LojaController::class, 'produtoDestroy'])->name('loja.produto.destroy');
+Route::delete('/produto/{id}', [ProdutoController::class, 'destroy'])->name('loja.produto.destroy');
 
 /*Route::post('/promocao/criar', [LojaController::class, 'criarPromocao'])->name('loja.criar.promo');
 //Route::get('/promocao/store', [LojaController::class, 'Promocao'])->name('loja.show.promo');
