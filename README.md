@@ -87,17 +87,6 @@ Este é um projeto acadêmico desenvolvido em grupo para comparar preços de dif
 3. Veja a lista de preços de diferentes lojas.
 4. Adicione produtos à sua lista de alertas de preços para receber notificações quando atingirem um preço desejado.
 
-## Contribuição
-
-## Autores 
-- Celestial 
-- Celso 
-- Gabriel 
-- Honorato
-- Justino
-- Pio
-- Vadisley
-
 ## Licença
 
 Este projeto está licenciado sob a Licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
