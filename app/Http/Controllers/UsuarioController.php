@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 use App\Models\Favorito;
 use App\Models\Notificacao;
@@ -132,41 +133,22 @@ class UsuarioController extends Controller
             'preco.id_preco',
             'categoria.categoria',
             'loja.nome as loja_nome',
-            'avaliacao.id_usuario as id_avaliacao_user',
-            'imagem_produto.imagem',
-            'favorito.id_usuario as fav',
+            'imagem_produto.imagem'
         )
         ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
         ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
         ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-        ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
-        ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
-        ->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
-        ->groupBy(
-            'produto_nome',
-            'produto.id_produto',
-            'preco.preco',
-            'preco.id_preco',
-            'categoria.categoria',
-            'loja_nome',
-            'avaliacao.id_usuario',
-            'imagem_produto.imagem',
-            'fav'
-        )
-        ->where('favorito.id_usuario',auth()->id())
+        ->leftJoin('imagem_produto', 'imagem_produto.id_produto', '=', 'produto.id_produto')
+        ->whereExists(function ($query) {
+            $query->select(DB::raw(1))
+                  ->from('favorito')
+                  ->whereColumn('favorito.id_produto', 'produto.id_produto')
+                  ->where('favorito.id_usuario', auth()->id());
+        })
+        ->distinct() // Garante que os registros sejam únicos
         ->orderBy('preco.preco', 'asc')
-        ->limit(4)
         ->paginate(10);
-        /*if (auth()->check()) {
-            $favoritos = Produto::with('precos', 'favoritos')
-                ->whereHas('favoritos', function ($query) {
-                    $query->where('id_usuario', auth()->id());
-                })->get();
 
-                //dd($favoritos);
-        } else {
-            $favoritos = collect(); // ou [] para uma coleção vazia
-        }*/
         return view('usuario.favorito', compact('favoritos'));
     }
 
@@ -178,41 +160,22 @@ class UsuarioController extends Controller
             'preco.id_preco',
             'categoria.categoria',
             'loja.nome as loja_nome',
-            'avaliacao.id_usuario as id_avaliacao_user',
-            'imagem_produto.imagem',
-            'notificacao.id_usuario as alerta'
+            'imagem_produto.imagem'
         )
         ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
         ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
         ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-        ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
-        ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
-        ->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
-        ->groupBy(
-            'produto_nome',
-            'produto.id_produto',
-            'preco.preco',
-            'preco.id_preco',
-            'categoria.categoria',
-            'loja_nome',
-            'avaliacao.id_usuario',
-            'imagem_produto.imagem',
-            'alerta'
-        )
-        ->where('notificacao.id_usuario',auth()->id())
+        ->leftJoin('imagem_produto', 'imagem_produto.id_produto', '=', 'produto.id_produto')
+        ->whereExists(function ($query) {
+            $query->select(DB::raw(1))
+                  ->from('notificacao')
+                  ->whereColumn('notificacao.id_produto', 'produto.id_produto')
+                  ->where('notificacao.id_usuario', auth()->id());
+        })
+        ->distinct() // Garante que os registros sejam únicos
         ->orderBy('preco.preco', 'asc')
-        ->limit(4)
         ->paginate(10);
-        /*if (auth()->check()) {
-            $favoritos = Produto::with('precos', 'favoritos')
-                ->whereHas('favoritos', function ($query) {
-                    $query->where('id_usuario', auth()->id());
-                })->get();
 
-                //dd($favoritos);
-        } else {
-            $favoritos = collect(); // ou [] para uma coleção vazia
-        }*/
         return view('usuario.alerta', compact('alertas'));
     }
 

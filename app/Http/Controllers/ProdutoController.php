@@ -29,25 +29,21 @@ class ProdutoController extends Controller
             ->orderBy('preco', 'asc')
             ->paginate(10);*/  // 10 é o número de resultados por página
 
-            $produtos = Produto::select(
-                'produto.nome as produto_nome',
-                'produto.id_produto',
-                'preco.preco',
-                'preco.id_preco',
-                'categoria.categoria',
-                'loja.nome as loja_nome',
-                'avaliacao.id_usuario as id_avaliacao_user',
-                'imagem_produto.imagem',
-                'favorito.id_usuario as fav',
-                'notificacao.id_usuario as alerta'
-            )
+        $produtos = Produto::select(
+            'produto.nome as produto_nome',
+            'produto.id_produto',
+            'preco.preco',
+            'preco.id_preco',
+            'categoria.categoria',
+            'loja.nome as loja_nome',
+            'imagem_produto.imagem',
+            DB::raw('(SELECT COUNT(*) FROM favorito WHERE favorito.id_produto = produto.id_produto) as fav_count'),
+            DB::raw('(SELECT COUNT(*) FROM notificacao WHERE notificacao.id_produto = produto.id_produto) as alerta_count')
+        )
             ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
             ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
             ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-            ->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
-            ->leftJoin('imagem_produto','imagem_produto.id_produto','=','produto.id_produto')
-            ->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
-            ->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
+            ->leftJoin('imagem_produto', 'imagem_produto.id_produto', '=', 'produto.id_produto')
             ->groupBy(
                 'produto_nome',
                 'produto.id_produto',
@@ -55,13 +51,10 @@ class ProdutoController extends Controller
                 'preco.id_preco',
                 'categoria.categoria',
                 'loja_nome',
-                'avaliacao.id_usuario',
-                'imagem_produto.imagem',
-                'fav',
-                'alerta'
+                'imagem_produto.imagem'
             )
             ->orderBy('preco.preco', 'asc')
-                ->paginate(12);
+            ->paginate(12);
 
 
         //dd($produtos);
@@ -233,54 +226,54 @@ class ProdutoController extends Controller
     }
 
     public function buscaSimples(Request $request)
-{
-    $termo = $request->get('pesquisa');
+    {
+        $termo = $request->get('pesquisa');
 
-    $produtos = Produto::with(['precos', 'loja', 'imagens'])
-        ->where('nome', 'LIKE', '%' . $termo . '%')
-        ->limit(10)
-        ->get();
+        $produtos = Produto::with(['precos', 'loja', 'imagens'])
+            ->where('nome', 'LIKE', '%' . $termo . '%')
+            ->limit(10)
+            ->get();
 
-    $resultados = $produtos->map(function ($produto) {
-        return [
-            'id_produto' => $produto->id_produto,
-            'produto_nome' => $produto->nome,
-            'preco' => $produto->precos->first()->preco ?? null,
-            'imagem' => $produto->imagens->first()->imagem ?? null,
-            //'loja_nome' => $produto->loja->loja_nome ?? null,
-        ];
-    });
+        $resultados = $produtos->map(function ($produto) {
+            return [
+                'id_produto' => $produto->id_produto,
+                'produto_nome' => $produto->nome,
+                'preco' => $produto->precos->first()->preco ?? null,
+                'imagem' => $produto->imagens->first()->imagem ?? null,
+                //'loja_nome' => $produto->loja->loja_nome ?? null,
+            ];
+        });
 
-    return response()->json($resultados);
-}
+        return response()->json($resultados);
+    }
 
 
     public function avaliar(Request $request)
     {
-        try{
-        if (auth()->user()) {
-            // Validação de dados
-            $request->validate([
-                'id_preco' => 'required|exists:preco,id_preco',
-                'nota' => 'required|integer|min:1|max:5',
-            ]);
+        try {
+            if (auth()->user()) {
+                // Validação de dados
+                $request->validate([
+                    'id_preco' => 'required|exists:preco,id_preco',
+                    'nota' => 'required|integer|min:1|max:5',
+                ]);
 
-            //dd( $request->validate(['id_preco' => 'required|exists:preco,id_preco',nota' => 'required|integer|min:1|max:5',]));
+                //dd( $request->validate(['id_preco' => 'required|exists:preco,id_preco',nota' => 'required|integer|min:1|max:5',]));
 
-            // Salvar avaliação
-            Avaliacao::create([
-                'id_preco' => $request->id_preco,
-                'nota' => $request->nota,
-                'id_usuario' => auth()->id()
-            ]);
+                // Salvar avaliação
+                Avaliacao::create([
+                    'id_preco' => $request->id_preco,
+                    'nota' => $request->nota,
+                    'id_usuario' => auth()->id()
+                ]);
 
-            return response()->json(['success' => true]);
-        }else{
+                return response()->json(['success' => true]);
+            } else {
+                return response()->json(['success' => false]);
+            }
+        } catch (\PDOException) {
             return response()->json(['success' => false]);
         }
-    }catch(\PDOException){
-        return response()->json(['success' => false]);
-    }
     }
 
 
@@ -303,71 +296,33 @@ class ProdutoController extends Controller
 
     public function homeProduto()
     {
-        // Categorias com produtos de menor preço
-        /*$produtos = Produto::with([
-            'categoria',
-            'precos.loja', // Carrega todos os preços e suas lojas relacionadas
-            'imagens'
-        ])
-            ->whereHas('precos')->orderBy('precos.preco', 'asc') // Garante que o produto tenha pelo menos um preço
-            ->get();*/
-
-        // Produtos em destaque
-        /*$produtos = Produto::with(['precos' => function($query) {
-            $query->orderBy('precos')->whereHas('avaliacoes')
-            ->withAvg('avaliacoes', 'nota')
-            ->orderBy('avaliacao_avg_nota', 'desc');
-        }, 'categoria', 'loja'])
-        ->take(6)
-        ->get();*/
-
-        /*$produtos = Produto::select(
-            'produto.nome',
+        $produtos = Produto::select(
+            'produto.nome as produto_nome',
             'produto.id_produto',
             'preco.preco',
             'preco.id_preco',
             'categoria.categoria',
-            'loja.nome',
-            'avaliacao.id_usuario as id_avaliacao_user'
+            'loja.nome as loja_nome',
+            'imagem_produto.imagem',
+            DB::raw('(SELECT COUNT(*) FROM favorito WHERE favorito.id_produto = produto.id_produto) as fav_count'),
+            DB::raw('(SELECT COUNT(*) FROM notificacao WHERE notificacao.id_produto = produto.id_produto) as alerta_count')
         )
             ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
             ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
             ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-            ->rightJoin('avaliacao','avaliacao.id_preco', '=', 'preco.id_preco')
-            ->orderBy('preco', 'asc')
-            ->get();*/
-
-$produtos = Produto::select(
-    'produto.nome as produto_nome',
-    'produto.id_produto',
-    'preco.preco',
-    'preco.id_preco',
-    'categoria.categoria',
-    'loja.nome as loja_nome',
-    'avaliacao.id_usuario as id_avaliacao_user',
-    'favorito.id_usuario as fav',
-    'notificacao.id_usuario as alerta'
-)
-->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
-->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
-->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-->leftJoin('avaliacao', 'avaliacao.id_preco', '=', 'preco.id_preco')
-->leftJoin('favorito','favorito.id_produto','=','produto.id_produto')
-->leftJoin('notificacao','notificacao.id_produto','=','produto.id_produto')
-->groupBy(
-    'produto_nome',
-    'produto.id_produto',
-    'preco.preco',
-    'preco.id_preco',
-    'categoria.categoria',
-    'loja_nome',
-    'avaliacao.id_usuario',
-    'fav',
-    'alerta'
-)
-->orderBy('preco.preco', 'asc')
-->limit(3)
-->get();
+            ->leftJoin('imagem_produto', 'imagem_produto.id_produto', '=', 'produto.id_produto')
+            ->groupBy(
+                'produto_nome',
+                'produto.id_produto',
+                'preco.preco',
+                'preco.id_preco',
+                'categoria.categoria',
+                'loja_nome',
+                'imagem_produto.imagem'
+            )
+            ->orderBy('preco.preco', 'asc')
+            ->limit(3)
+            ->get();
 
 
         $categorias = Produto::select(
@@ -380,12 +335,16 @@ $produtos = Produto::select(
             ->leftJoin('preco', 'preco.id_produto', '=', 'produto.id_produto')
             ->leftJoin('categoria', 'categoria.id_categoria', '=', 'produto.id_categoria')
             ->leftJoin('loja', 'loja.id_loja', '=', 'preco.id_loja')
-            ->where('categoria.categoria', 'comida')->orderBy('preco', 'asc')
+            ->where('categoria.categoria', 'comida')
+            ->orderBy('preco', 'asc')
+            ->limit(5)
             ->get();
 
-        //dd($produtos);
+            $categoriaNome = "Comida";
 
-        return view('home.index', compact('produtos', 'categorias'));
+        //dd($categorias);
+
+        return view('home.index', compact('produtos', 'categorias','categoriaNome'));
     }
 
 

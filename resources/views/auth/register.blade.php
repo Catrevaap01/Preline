@@ -123,7 +123,7 @@
                             <div class="form-check form-check-info text-start">
                                 <input class="form-check-input" type="checkbox" name="terms" id="flexCheckDefault">
                                 <label class="form-check-label" for="flexCheckDefault">
-                                    Eu concordo com os <a href="javascript:;"
+                                    Eu concordo com os <a href=""
                                         class="text-dark font-weight-bolder">Termos e Condições</a>
                                 </label>
                                 @error('terms')

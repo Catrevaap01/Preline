@@ -33,7 +33,63 @@
                     </div>
                 </div>
             </div>
-            <!-- Repita para outros itens do carousel -->
+            <!-- Segundo item do carousel -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_02.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left align-self-center">
+                                <h1 class="h1 text-primary"><b>Ofertas</b> Exclusivas</h1>
+                                <h3 class="h2">Descontos Imperdíveis</h3>
+                                <p>
+                                    Aproveite descontos exclusivos em produtos selecionados. Não perca a chance de economizar ainda mais em suas compras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Terceiro item do carousel -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_03.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left align-self-center">
+                                <h1 class="h1 text-warning"><b>Novidades</b> Chegando</h1>
+                                <h3 class="h2">Produtos Recentes</h3>
+                                <p>
+                                    Descubra os lançamentos mais recentes e fique por dentro das novidades do mercado. Produtos novos, preços incríveis.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Quarto item do carousel -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_04.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left align-self-center">
+                                <h1 class="h1 text-danger"><b>Preços</b> Imbatíveis</h1>
+                                <h3 class="h2">Economize Agora</h3>
+                                <p>
+                                    Compare preços e aproveite as melhores ofertas do mercado. Economize sem abrir mão da qualidade.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- Controles do Carousel -->
         <a class="carousel-control-prev text-decoration-none w-auto ps-3" href="#template-mo-zay-hero-carousel" role="button" data-bs-slide="prev">
@@ -50,6 +106,10 @@
         <div class="row text-center pt-3">
             <div class="col-lg-6 m-auto">
                 <h1 class="h1">Categorias do mês</h1>
+                <small class="small"> @php
+                    echo "($categoriaNome)";
+                @endphp
+                </small>
                 <p>Produtos com os melhores preços por categoria!</p>
             </div>
         </div>

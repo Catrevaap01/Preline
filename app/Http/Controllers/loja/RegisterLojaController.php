@@ -47,7 +47,7 @@ class RegisterLojaController extends Controller
 
             $imageName = time() . '-' . uniqid() . '.' . $imagePath->getClientOriginalExtension();
             $imagePath->move(public_path('imagem_loja'), $imageName);
-            $path = 'imagem_loja/' . $imageName;
+            $path = "imagem_loja/$imageName";
         }
 
         // Criação do usuário
@@ -59,7 +59,7 @@ class RegisterLojaController extends Controller
             'status' => true,
             'password' => Hash::make($request->password),
             'tipo_usuario' => 'gestor',
-            'imagem_perfil' => $path,  // Salva o caminho da imagem
+            //'imagem_perfil' => $path,  // Salva o caminho da imagem
         ]);
 
         // Criação da loja
@@ -69,7 +69,7 @@ class RegisterLojaController extends Controller
             'NIF' => $request->NIF,
             'descricao' => $request->descricao_loja,
             'status' => true,
-            'imagem_perfil' => $imagePath,  // Salva o caminho da imagem
+            'imagem_perfil' => $path,  // Salva o caminho da imagem
         ]);
 
         // Criação da relação entre usuário e loja
@@ -90,7 +90,7 @@ class RegisterLojaController extends Controller
     } catch (\Exception $e) {
         DB::rollBack();
 
-        return back()->with('error', 'erro ao registrar loja! Tente mais tarde');
+        return back()->with('error', 'erro ao registrar a sua loja! '. $e->getMessage());
 
         //return redirect('/');
         //return response()->json(['error' => 'Falha ao cadastrar loja e/ou usuário.', 'details' => $e->getMessage()], 500);

@@ -65,7 +65,7 @@ class LojaController extends Controller
                 'quantidade_estoque' => 'required|integer',
                 'disponibilidade' => 'required|boolean',
                 'descricao' => 'nullable|string|max:300',
-                'imagem.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:5048'
+                'imagem.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:5048'
             ]);
 
             // Iniciando a transação

@@ -24,6 +24,7 @@
                     <span class="badge bg-danger position-absolute top-0 end-0 m-2">-{{ $produto->desconto }}%</span>
                     @endif
                     <!-- Botões de Favoritar e Alertas (posicionados sobre a imagem) -->
+                     @auth
                     <div class="card-icons">
                         <button class="btn {{ (isset($produto->fav) && $produto->fav) ? 'btn-danger' : 'btn-outline-danger' }} btn-sm favorite-btn" data-id="{{ $produto->id_produto }}">
                             <i class="{{ (isset($produto->favorito) && $produto->favorito) ? 'fas' : 'far' }} fa-heart"></i>
@@ -32,6 +33,7 @@
                             <i class="{{ (isset($produto->alerta) && $produto->alerta) ? 'fas' : 'far' }} fa-bell"></i>
                         </button>
                     </div>
+                    @endauth
                 </div>
                 <!-- Corpo do Card -->
                 <div class="card-body d-flex flex-column p-2">

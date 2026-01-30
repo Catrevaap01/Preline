@@ -27,7 +27,7 @@
         @empty
             <div class="col-12">
                 <div class="alert alert-info text-center">
-                    Nenhum produto favoritado encontrado.
+                    Nenhum alerta.
                 </div>
             </div>
         @endforelse

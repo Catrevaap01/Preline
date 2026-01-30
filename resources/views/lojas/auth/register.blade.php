@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,23 +10,41 @@
     <link href="{{asset('register/css/filepond.min.css')}}" rel="stylesheet">
     <link href="{{asset('register/css/filepond-plugin-image-preview.css')}}" rel="stylesheet">
     <link href="{{asset('register/css/styles.css')}}" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
-    <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-            </a>
+        <a href="/">
+            <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+        </a>
         <h2>Formulário de Registro</h2>
         @if(session('message'))
-    <div class="alert alert-success">
-        {{ session('message') }}
-    </div>
-@endif
-@if(session('error'))
-    <div class="alert alert-danger">
-        {{ session('error') }}
-    </div>
-@endif
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('message') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+        <!-- Formulário de Registro -->
         <form id="registroForm" action="{{ route('loja.perform') }}" method="POST" enctype="multipart/form-data">
             @csrf <!-- Token CSRF para proteger o formulário contra CSRF -->
             <!-- Divisão do Formulário -->
@@ -51,7 +70,8 @@
                     </div>
                     <div class="form-group">
                         <label for="password_confirmation">Confirmar Senha:</label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirme sua senha" required>
+                        <input type="password" id="password_confirmation" name="password_confirmation"
+                            placeholder="Confirme sua senha" required>
                     </div>
                 </div>
 
@@ -122,5 +142,8 @@
 
 
     </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
